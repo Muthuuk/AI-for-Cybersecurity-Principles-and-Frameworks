@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Leadership in Cybersecurity · Scenario Simulations</title>
+<meta name="description" content="Certificate in AI Leadership in Cybersecurity, Part I: five scenario-based simulations where you lead decisions on deepfake fraud, frameworks, AI architecture, budgets and a hospital ransomware crisis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* Simulation hub: hero with animated radar, role picker, learning routes, simulation cards.
+   Play view: meters, round card, choices, feedback, then a debrief. Certificate after all five. */
+.sim-wrap{max-width:1000px;margin:0 auto;padding-inline:16px;padding-block:20px 60px;display:flex;flex-direction:column;gap:18px}
+.hero{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0A1222 0%,#0F2A44 60%,#0B6E99 140%);color:#E6F1FF;padding:24px 22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.hero .eyebrow{color:#7DD3FC}
+.hero p{color:#BBD3EA}
+.radar{width:150px;height:150px;border-radius:50%;position:relative;background:radial-gradient(circle,rgba(56,189,248,.15) 0 30%,transparent 31%),repeating-radial-gradient(circle,transparent 0 24px,rgba(125,211,252,.25) 25px 26px);border:1px solid rgba(125,211,252,.4)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(56,189,248,.55),transparent 25%);animation:sweep 3.2s linear infinite}
+.radar i{position:absolute;width:8px;height:8px;border-radius:50%;background:#F2A93B;box-shadow:0 0 10px #F2A93B;animation:blip 3.2s infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes blip{0%,60%,100%{opacity:.15}70%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.radar::before,.radar i{animation:none}}
+@media (max-width:620px){.hero{grid-template-columns:1fr}.radar{display:none}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:1.25rem;margin-bottom:8px}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.roles button{border:1px solid var(--line);background:var(--surface-2);border-radius:99px;padding:7px 13px;cursor:pointer;font-size:.9rem}
+.roles button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.routes div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.routes b{display:block}
+.routes span{font-size:.88rem;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.scard{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;cursor:pointer}
+.scard:hover{border-color:var(--accent)}
+.scard .n{font-family:var(--f-mono);font-size:.76rem;color:var(--accent)}
+.scard b{font-size:1.05rem;line-height:1.3;font-family:var(--f-display)}
+.scard small{color:var(--muted)}
+.scard .st{margin-top:auto;font-size:.82rem}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:620px){.meters{grid-template-columns:repeat(2,1fr)}}
+.meter2 small{display:flex;justify-content:space-between;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.meter2 .mbar{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:4px}
+.meter2 .mbar i{display:block;height:100%;border-radius:99px;transition:width .7s ease,background .7s}
+.delta{font-family:var(--f-mono);font-size:.78rem;font-weight:600;margin-left:4px}
+.delta.up{color:var(--good)}.delta.down{color:var(--bad)}
+.situ{font-size:1.02rem}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.choices button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;cursor:pointer;line-height:1.45}
+.choices button:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.choices button:disabled{cursor:default;opacity:.6}
+.choices button.picked{opacity:1;border-width:2px}
+.choices button.s2{border-color:var(--good)}.choices button.s1{border-color:var(--signal)}.choices button.s0{border-color:var(--bad)}
+.fbk{margin-top:12px;border-radius:10px;padding:12px 14px}
+.fbk.s2{background:var(--good-soft)}.fbk.s1{background:var(--signal-soft)}.fbk.s0{background:var(--bad-soft)}
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:5px;border-radius:99px;background:var(--surface-2)}
+.prog i.done{background:var(--accent)}
+.lensbox{border-left:4px solid var(--info);background:var(--info-soft);padding:10px 12px;border-radius:8px;font-size:.92rem}
+.recap{width:100%;border-collapse:collapse;font-size:.9rem}
+.recap td,.recap th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.score{font-family:var(--f-mono);font-size:2.4rem;font-weight:600;color:var(--accent);line-height:1}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn2{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer}
+.btn2.ghost{background:transparent;color:var(--accent)}
+.cert{border:6px double var(--accent);border-radius:14px;padding:28px;text-align:center;background:var(--surface)}
+.cert h2{font-size:1.8rem;margin:6px 0}
+.cert .who{font-family:var(--f-display);font-size:1.6rem;border-bottom:1px solid var(--line);display:inline-block;min-width:260px;padding:4px 10px;margin:10px 0}
+@media print{body *{visibility:hidden}#certBox,#certBox *{visibility:visible}#certBox{position:absolute;inset:0;margin:20px}.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="bar">
+  <a class="home" href="../index.html">← All chapters</a>
+  <h1><small>Certificate in AI Leadership in Cybersecurity · Part I</small><span>Scenario simulations</span></h1>
+</div></div></header>
+<div class="sim-wrap" id="app"></div>
+<script src="sims-data.js"></script>
+<script>
+/* Simulation engine. State is kept in memory and, where the browser allows, in localStorage
+   (key aicy:leadsim) so finished simulations and the chosen role survive a reload. */
+const KEY = 'aicy:leadsim';
+const METERS = [['sec','Security'],['trust','Trust'],['comp','Compliance'],['budget','Budget left']];
+const START = { sec: 60, trust: 60, comp: 60, budget: 100 };
+const app = document.getElementById('app');
+let store = load();
+let run = null; // { sim, round, m, picks: [optionIndex] }
+
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || { role: null, best: {} }; } catch(e){ return { role: null, best: {} }; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){ /* storage blocked: keep going in memory */ } }
+function h(tag, attrs, ...kids){ const e=document.createElement(tag); if(attrs) for(const [k,v] of Object.entries(attrs)){ if(k==='class') e.className=v; else if(k.startsWith('on')) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v);} for(const k of kids.flat()) if(k!=null&&k!==false) e.append(k.nodeType?k:document.createTextNode(k)); return e; }
+const clamp = v => Math.max(0, Math.min(100, v));
+const maxScore = s => s.rounds.length * 2;
+function band(pct){ return pct >= 85 ? ['Strategic leader','You protected the organisation, kept people\'s trust and met your duties.'] : pct >= 60 ? ['Capable leader','Mostly sound decisions, with a few you should revisit.'] : ['Developing leader','Replay the simulation and read the feedback for each choice.']; }
+function meterColour(v){ return v >= 65 ? 'var(--good)' : v >= 40 ? 'var(--signal)' : 'var(--bad)'; }
+
+/* ---------- Hub ---------- */
+function hub(){
+  app.innerHTML = '';
+  const radar = h('div',{class:'radar','aria-hidden':'true'});
+  [[30,40,'0s'],[95,70,'1.1s'],[60,110,'2.2s']].forEach(([x,y,d]) => radar.append(h('i',{style:`left:${x}px;top:${y}px;animation-delay:${d}`})));
+  app.append(h('header',{class:'hero'},
+    h('div',null,
+      h('div',{class:'eyebrow'},'Certificate course · Part I: Cybersecurity Foundations for AI Integration'),
+      h('h2',{style:'font-size:2rem;margin-top:4px;color:#fff'},'Lead through the crisis'),
+      h('p',{style:'margin-top:8px'},'Five realistic scenarios based on Chapters 1–3 of Guide to AI for Cybersecurity. In each one you make the calls. Every choice changes four meters: security, trust, compliance and budget. Then you see what a strong leader would have done and why.'),
+      h('p',{style:'margin-top:8px;font-size:.88rem'},'All organisations and people are fictional.')),
+    radar));
+
+  const roleRow = h('div',{class:'roles',role:'group','aria-label':'Choose your role'});
+  SIM_ROLES.forEach(r => roleRow.append(h('button',{type:'button','aria-pressed':String(store.role===r.id),onclick:()=>{store.role=r.id;save();hub();}}, r.name)));
+  app.append(h('section',{class:'panel'}, h('h2',null,'1. Choose your role'),
+    h('p',{style:'color:var(--muted);margin-bottom:10px'},'Your role sets the "lens" tip you see at the start of each simulation. The decisions are the same for everyone, because leaders at every level face them together.'), roleRow));
+
+  app.append(h('section',{class:'panel'}, h('h2',null,'2. Pick your route'),
+    h('div',{class:'routes'},
+      h('div',null,h('b',null,'Foundation route'),h('span',null,'Everyone, including students and career changers: Simulations 1 and 2.')),
+      h('div',null,h('b',null,'Leadership route'),h('span',null,'Executives, managers, compliance and legal: Simulations 1, 2, 4 and 5.')),
+      h('div',null,h('b',null,'Technical route'),h('span',null,'Architects, developers, SOC and IT staff: Simulations 1, 3 and 5.')))));
+
+  const grid = h('div',{class:'sgrid'});
+  SIMS.forEach((s,i) => {
+    const b = store.best[s.id];
+    grid.append(h('button',{type:'button',class:'scard',onclick:()=>start(i)},
+      h('span',{class:'n'},`Simulation ${i+1} · Lesson ${s.lesson}`),
+      h('b',null,s.title), h('small',null,s.chapter),
+      h('span',{class:'st'}, b!=null ? h('span',{class:'pill good'},`Best score ${b}/${maxScore(s)}`) : h('span',{class:'pill acc'},'Start'))));
+  });
+  app.append(h('section',null,h('h2',{style:'font-size:1.3rem;margin-bottom:10px'},'3. Play the simulations'), grid));
+
+  const doneAll = SIMS.every(s => store.best[s.id] != null);
+  app.append(h('section',{class:'panel'}, h('h2',null,'Certificate of completion'),
+    doneAll ? h('div',null, h('p',null,'You have completed all five simulations.'), h('div',{class:'btnrow'}, h('button',{type:'button',class:'btn2',onclick:certificate},'Get your certificate')))
+            : h('p',{style:'color:var(--muted)'},`Complete all five simulations to unlock your certificate. Done so far: ${SIMS.filter(s=>store.best[s.id]!=null).length} of 5.`)));
+  app.append(h('p',{class:'foot'},'Your progress is stored in this browser only. Nothing is sent anywhere. Course by Prof Muthu Ramachandran.'));
+}
+
+/* ---------- Play ---------- */
+function start(i){ run = { sim: SIMS[i], idx: i, round: 0, m: { ...START }, picks: [] }; play(); window.scrollTo(0,0); }
+
+function meterView(deltas){
+  const box = h('div',{class:'meters','aria-label':'Your meters'});
+  METERS.forEach(([k,label]) => {
+    const v = run.m[k], d = deltas && deltas[k];
+    const fill = h('i',{style:`width:${deltas ? clamp(v-(d||0)) : v}%;background:${meterColour(v)}`});
+    box.append(h('div',{class:'meter2'},
+      h('small',null,h('span',null,label),h('span',null,String(v), d ? h('span',{class:'delta '+(d>0?'up':'down')},(d>0?'+':'')+d) : null)),
+      h('div',{class:'mbar',role:'meter','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(v),'aria-label':label}, fill)));
+    if (deltas) requestAnimationFrame(()=>requestAnimationFrame(()=>{ fill.style.width = v+'%'; }));
+  });
+  return box;
+}
+
+function play(deltas){
+  const s = run.sim, r = s.rounds[run.round];
+  app.innerHTML = '';
+  const prog = h('div',{class:'prog','aria-hidden':'true'}); s.rounds.forEach((_,i)=>prog.append(h('i',{class:i<run.round?'done':''})));
+  app.append(h('div',{class:'noprint'},h('a',{href:'#',onclick:e=>{e.preventDefault();hub();}},'← Back to all simulations')));
+  const head = h('section',{class:'panel'},
+    h('div',{class:'eyebrow'},`Simulation ${run.idx+1} · ${s.chapter}`), h('h2',{style:'font-size:1.6rem'},s.title));
+  if (run.round === 0){
+    head.append(h('p',{style:'margin-top:6px'},s.setting), h('p',{style:'margin-top:6px'},h('b',null,'Your goal: '),s.goal));
+    if (store.role) head.append(h('div',{class:'lensbox',style:'margin-top:10px'},h('b',null,'Your lens ('+SIM_ROLES.find(x=>x.id===store.role).name+'): '), s.lens[store.role]));
+  }
+  head.append(h('div',{style:'margin-top:12px'},prog));
+  app.append(head);
+  app.append(h('section',{class:'panel'},meterView(deltas)));
+
+  const card = h('section',{class:'panel'},
+    h('div',{class:'eyebrow'},`Decision ${run.round+1} of ${s.rounds.length}`), h('h3',{style:'font-size:1.3rem;margin:4px 0 8px'},r.title),
+    h('p',{class:'situ'},r.situation), h('p',{style:'margin-top:10px;font-weight:600'},'What do you do?'));
+  const list = h('div',{class:'choices'});
+  r.options.forEach((o,oi) => list.append(h('button',{type:'button',onclick:()=>choose(oi,list,card)}, o.t)));
+  card.append(list);
+  app.append(card);
+}
+
+function choose(oi, list, card){
+  const s = run.sim, r = s.rounds[run.round], o = r.options[oi];
+  [...list.children].forEach((b,i) => { b.disabled = true; b.classList.add('s'+r.options[i].s); if(i===oi) b.classList.add('picked'); });
+  const deltas = {};
+  METERS.forEach(([k]) => { const before = run.m[k]; run.m[k] = clamp(before + (o.fx[k]||0)); deltas[k] = run.m[k]-before; });
+  run.picks.push(oi);
+  const label = o.s===2 ? 'Strong decision' : o.s===1 ? 'Partly right' : 'Risky decision';
+  const best = r.options.find(x=>x.s===2);
+  const fb = h('div',{class:'fbk s'+o.s,role:'status'}, h('b',null,label+'. '), o.fb);
+  if (o.s<2) fb.append(h('p',{style:'margin-top:6px'},h('b',null,'Stronger choice: '),best.t));
+  card.append(fb);
+  const last = run.round === s.rounds.length-1;
+  card.append(h('div',{class:'btnrow'},h('button',{type:'button',class:'btn2',onclick:()=>{ if(last) debrief(); else { run.round++; play(deltas); window.scrollTo(0,0);} }}, last?'See your debrief':'Next decision →')));
+  // Show the meter change straight away.
+  app.children[2].replaceWith(h('section',{class:'panel'},meterView(deltas)));
+}
+
+function debrief(){
+  const s = run.sim, score = run.picks.reduce((t,p,i)=>t+s.rounds[i].options[p].s,0), pct = Math.round(100*score/maxScore(s));
+  if (store.best[s.id]==null || score>store.best[s.id]) { store.best[s.id]=score; save(); }
+  const [title, msg] = band(pct);
+  app.innerHTML = '';
+  app.append(h('section',{class:'panel'},
+    h('div',{class:'eyebrow'},'Debrief · '+s.title),
+    h('div',{style:'display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px'},
+      h('div',null,h('div',{class:'score'},`${score}/${maxScore(s)}`),h('small',{style:'color:var(--muted)'},'decision score')),
+      h('div',null,h('h2',null,title),h('p',null,msg)))));
+  app.append(h('section',{class:'panel'},h('h2',null,'Where you ended up'),meterView()));
+  const tb = h('tbody');
+  s.rounds.forEach((r,i)=>{ const p=r.options[run.picks[i]]; tb.append(h('tr',null,h('td',null,r.title),h('td',null,p.t),h('td',null,h('span',{class:'pill '+(p.s===2?'good':p.s===1?'warn':'bad')},p.s===2?'Strong':p.s===1?'Partly':'Risky')))); });
+  app.append(h('section',{class:'panel'},h('h2',null,'Your decisions'),h('div',{class:'tablewrap'},h('table',{class:'recap'},h('thead',null,h('tr',null,h('th',null,'Decision'),h('th',null,'Your choice'),h('th',null,'Rating'))),tb))));
+  const lens = h('ul',null); SIM_ROLES.forEach(r=>lens.append(h('li',null,h('b',null,r.name+': '),s.lens[r.id])));
+  const qs = h('ol',null); s.debrief.forEach(q=>qs.append(h('li',null,q)));
+  app.append(h('section',{class:'panel'},h('h2',null,'What each role should notice'),lens));
+  app.append(h('section',{class:'panel'},h('h2',null,'Reflect and discuss'),h('p',{style:'color:var(--muted)'},'Think about these on your own, or discuss them with your group or tutor.'),qs,
+    h('div',{class:'btnrow'},h('button',{type:'button',class:'btn2',onclick:()=>start(run.idx)},'Play again'),h('button',{type:'button',class:'btn2 ghost',onclick:hub},'All simulations'))));
+  window.scrollTo(0,0);
+}
+
+/* ---------- Certificate ---------- */
+function certificate(){
+  app.innerHTML = '';
+  const name = h('input',{type:'text',placeholder:'Type your full name','aria-label':'Your name',style:'padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-width:260px'});
+  const who = h('div',{class:'who'},'Your name');
+  name.addEventListener('input',()=>{ who.textContent = name.value || 'Your name'; });
+  const total = SIMS.reduce((t,s)=>t+(store.best[s.id]||0),0), max = SIMS.reduce((t,s)=>t+maxScore(s),0);
+  app.append(h('div',{class:'noprint'},h('a',{href:'#',onclick:e=>{e.preventDefault();hub();}},'← Back to all simulations')));
+  app.append(h('section',{class:'panel noprint'},h('p',null,'Type your name, then print or save as PDF.'),h('div',{class:'btnrow'},name,h('button',{type:'button',class:'btn2',onclick:()=>window.print()},'Print or save as PDF'))));
+  app.append(h('section',{class:'cert',id:'certBox'},
+    h('div',{class:'eyebrow'},'Certificate of completion'),
+    h('h2',null,'AI Leadership in Cybersecurity'),
+    h('p',null,'Part I: Cybersecurity Foundations for AI Integration · Scenario simulations'),
+    h('p',{style:'margin-top:14px'},'This certifies that'), who,
+    h('p',null,`completed all five leadership simulations with a combined decision score of ${total} out of ${max}.`),
+    h('p',{style:'margin-top:14px;font-size:.9rem;color:var(--muted)'},'Based on Guide to AI for Cybersecurity (Springer) · Prof Muthu Ramachandran · '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))));
+}
+
+hub();
+</script>
+</body>
+</html>

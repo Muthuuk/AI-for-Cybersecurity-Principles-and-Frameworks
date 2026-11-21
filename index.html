@@ -34,6 +34,10 @@ a.ch:hover{border-color:var(--accent)}
 .hero{border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0A1222 0%,#0F2A44 60%,#0B6E99 140%);color:#E6F1FF;padding:26px 22px}
 .hero .eyebrow{color:#7DD3FC}
 .hero .lede{color:#BBD3EA}
+.simban{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#F8E9C8;background:linear-gradient(120deg,#2A1A05 0%,#5A3A0A 70%,#B45309 140%);border-radius:14px;padding:18px 20px;border:1px solid #B45309}
+.simban b{font-family:var(--f-display);font-size:1.35rem;color:#fff;line-height:1.25}
+.simban .go{font-weight:700;color:#FBBF24;margin-top:4px}
+.simban:hover{border-color:#FBBF24}
 </style>
 </head>
 <body>
@@ -45,6 +49,12 @@ a.ch:hover{border-color:var(--accent)}
     <p class="lede" style="margin-top:10px">Short lessons narrated by Sam, your virtual tutor, with live 3D animations, a security case to decide after each lesson and hands-on exercises. Every chapter sets a plan that fits your time and pace, and keeps a learning index so you can see where you are.</p>
     <p style="margin-top:12px"><a href="https://link.springer.com/book/10.1007/978-3-032-17367-6" style="color:#7DD3FC;font-weight:600">The book on SpringerLink ↗</a></p>
   </header>
+  <a class="simban" href="simulations/index.html">
+    <span class="eyebrow" style="color:#FBBF24">New · Certificate in AI Leadership in Cybersecurity</span>
+    <b>Scenario simulations for Part I: lead through five realistic cyber crises</b>
+    <span>Deepfake fraud, choosing frameworks, a poisoned AI pipeline, your first 100 days as CISO and a hospital ransomware attack. Every choice moves your security, trust, compliance and budget meters. Finish all five for a certificate.</span>
+    <span class="go">Start the simulations →</span>
+  </a>
   <section class="summary" aria-label="Your course progress">
     <div><div class="big" id="ovIdx">—</div><small style="color:var(--muted)">course learning index</small></div>
     <div class="stats"><div><small>Level</small><b id="ovLvl">Not started</b></div><div><small>Chapters started</small><b id="ovStarted">0</b></div><div><small>Final tests taken</small><b id="ovTests">0</b></div><div><small>Lessons finished</small><b id="ovLessons">0</b></div></div>
