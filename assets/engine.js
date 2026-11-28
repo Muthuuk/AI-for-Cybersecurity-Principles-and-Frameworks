@@ -114,6 +114,23 @@ function go(v){
 function flushTime(){ if (curView && curView.startsWith('l') && lessonStart){ const s = Math.round((Date.now()-lessonStart)/1000); if (s>0 && s<3600){ L(+curView.slice(1)).secs += s; S.secs += s; save(); } lessonStart = 0; } }
 addEventListener('visibilitychange', ()=>{ if (document.hidden) flushTime(); else if (curView.startsWith('l')) lessonStart = Date.now(); });
 
+/* Practical Python labs (separate repository AI-for-Cybersecurity-Labs). Add a chapter here when its lab is published. */
+const LABS_REPO = 'https://github.com/Muthuuk/AI-for-Cybersecurity-Labs';
+const LABS = {
+  ch01: ['Chapter-01/ch01_threat_landscape_lab.ipynb', 'Real exploited-vulnerability data, a ransomware predictor, signatures versus behaviour and a business case calculator'],
+  ch02: ['Chapter-02/ch02_frameworks_lab.ipynb', 'A NIST CSF 2.0 and ISO 27001 maturity scoring tool, a risk-weighted roadmap and an AI evidence classifier'],
+  ch03: ['Chapter-03/ch03_architecture_lab.ipynb', 'Attack paths through an AI security architecture, zero-trust controls and a secure data pipeline'],
+};
+function labCard(){
+  const lab = LABS[CH.id]; if (!lab) return null;
+  const colab = 'https://colab.research.google.com/github/Muthuuk/AI-for-Cybersecurity-Labs/blob/main/' + lab[0];
+  return h('div',{class:'card'}, h('h3',null,'Practical Python lab'),
+    h('p',null, lab[1], '. Runs free in Google Colab in your browser: no installation, no paid services.'),
+    h('div',{class:'row',style:'margin-top:8px'},
+      h('a',{class:'btn primary',href:colab,target:'_blank',rel:'noopener'},'Open the lab in Colab ↗'),
+      h('a',{class:'btn',href:LABS_REPO + '/tree/main/' + lab[0].split('/')[0],target:'_blank',rel:'noopener'},'Lab files and student challenge ↗')));
+}
+
 /* ---------------- START: personal plan ---------------- */
 function renderStart(main){
   const plan = S.plan || {time:10, style:'listen', rate:0.95, voice:null};
@@ -130,6 +147,7 @@ function renderStart(main){
     h('div',{class:'row',style:'margin-top:10px'}, h('button',{class:'btn primary',type:'button',onclick:()=>go('l'+firstUnfinished())}, first ? 'Go to Lesson 1' : 'Continue: lesson '+(firstUnfinished()+1)), h('span',{class:'lede',style:'font-size:.88rem'}, first ? 'Or answer the warm-up questions first for a plan that fits you.' : ''))));
   main.append(h('div',null, h('div',{class:'eyebrow'}, CH.num==='A' ? 'Appendix A' : 'Chapter '+CH.num), h('h2',{style:'font-size:2rem;margin-top:4px'}, CH.title), h('p',{class:'lede',style:'margin-top:8px'}, CH.summary)));
   main.append(h('div',{class:'card'}, h('h3',null,'What you will be able to do'), h('ul',{style:'margin:0;padding-left:20px'}, CH.outcomes.map(o=>h('li',null,o)))));
+  const lc = labCard(); if (lc) main.append(lc);
   const ans = (S.starter && S.starter.answers) ? S.starter.answers.slice() : CH.starter.map(()=>null);
   const sq = h('div',{style:'display:flex;flex-direction:column;gap:14px'});
   CH.starter.forEach((q,i)=>{ const box = h('div',null, h('p',{class:'q'}, `${i+1}. ${q.q}`)); const opts = h('div',{class:'opts'});
