@@ -120,6 +120,9 @@ const LABS = {
   ch01: ['Chapter-01/ch01_threat_landscape_lab.ipynb', 'Real exploited-vulnerability data, a ransomware predictor, signatures versus behaviour and a business case calculator'],
   ch02: ['Chapter-02/ch02_frameworks_lab.ipynb', 'A NIST CSF 2.0 and ISO 27001 maturity scoring tool, a risk-weighted roadmap and an AI evidence classifier'],
   ch03: ['Chapter-03/ch03_architecture_lab.ipynb', 'Attack paths through an AI security architecture, zero-trust controls and a secure data pipeline'],
+  ch04: ['Chapter-04/ch04_intrusion_detection_lab.ipynb', 'An intrusion detection system with machine learning: feature engineering, ensembles, alert thresholds, hunting a new attack, explaining alerts and evasion'],
+  ch05: ['Chapter-05/ch05_analytics_threat_intel_lab.ipynb', 'Behaviour analytics on sign-in logs and a threat intelligence extractor that joins published indicators to your own logs'],
+  ch06: ['Chapter-06/ch06_phishing_case_study_lab.ipynb', 'A phishing detector taken from readiness check to pilot, drift and return on investment'],
 };
 function labCard(){
   const lab = LABS[CH.id]; if (!lab) return null;
