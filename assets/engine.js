@@ -114,8 +114,9 @@ function go(v){
 function flushTime(){ if (curView && curView.startsWith('l') && lessonStart){ const s = Math.round((Date.now()-lessonStart)/1000); if (s>0 && s<3600){ L(+curView.slice(1)).secs += s; S.secs += s; save(); } lessonStart = 0; } }
 addEventListener('visibilitychange', ()=>{ if (document.hidden) flushTime(); else if (curView.startsWith('l')) lessonStart = Date.now(); });
 
-/* Practical Python labs (separate repository AI-for-Cybersecurity-Labs). Add a chapter here when its lab is published. */
+/* Practical Python labs (separate repository AI-for-Cybersecurity-Labs, with its own page at LABS_SITE). One entry per chapter. */
 const LABS_REPO = 'https://github.com/Muthuuk/AI-for-Cybersecurity-Labs';
+const LABS_SITE = 'https://muthuuk.github.io/AI-for-Cybersecurity-Labs/';
 const LABS = {
   ch01: ['Chapter-01/ch01_threat_landscape_lab.ipynb', 'Real exploited-vulnerability data, a ransomware predictor, signatures versus behaviour and a business case calculator'],
   ch02: ['Chapter-02/ch02_frameworks_lab.ipynb', 'A NIST CSF 2.0 and ISO 27001 maturity scoring tool, a risk-weighted roadmap and an AI evidence classifier'],
@@ -126,9 +127,15 @@ const LABS = {
   ch07: ['Chapter-07/ch07_requirements_tagger_lab.ipynb', 'An AI assistant that tags security requirements in a specification, checks they are testable, finds missing categories and traces them to tests'],
   ch08: ['Chapter-08/ch08_threat_modelling_lab.ipynb', 'A STRIDE threat generator for an AI fraud detection system, with MITRE ATLAS threats, a risk heat map, controls and expert validation'],
   ch09: ['Chapter-09/ch09_code_vulnerability_lab.ipynb', 'Three generations of code scanner (text matching, structure-aware rules and machine learning) combined into a pipeline security gate'],
-  ch10: ['Chapter-10/ch10_fuzzing_lab.ipynb', 'Fuzz testing a small parser: mutation and structure-aware fuzzing, crash triage, an AI choosing which tests to run first, and a regression gate'],
-  ch11: ['Chapter-11/ch11_framework_gap_lab.ipynb', 'A gap checker for NIST SSDF and OWASP SAMM with AI-suggested evidence mapping, a maturity profile and a prioritised roadmap'],
-  ch12: ['Chapter-12/ch12_privacy_lab.ipynb', 'Finding and removing personal data, pseudonyms, k-anonymity, differential privacy against a differencing attack, and DP-SGD'],
+  ch10: ['Chapter-10/ch10_fuzzing_lab.ipynb', 'Fuzz-testing a small program (random, mutation and coverage-guided fuzzing), AI that chooses which regression tests to run first, and a release gate with canary roll-out and automatic rollback'],
+  ch11: ['Chapter-11/ch11_ssdf_samm_gap_lab.ipynb', 'A gap checker for NIST SSDF and OWASP SAMM: an AI classifier maps a company\'s evidence to SSDF practices, flags gaps and uncertain evidence, scores SAMM maturity and builds a prioritised improvement roadmap'],
+  ch12: ['Chapter-12/ch12_privacy_lab.ipynb', 'Find and blank out personal data in support tickets (rules with checksums plus a machine-learning name finder), consistent pseudonyms, and a differential privacy demo that stops a differencing attack'],
+  ch13: ['Chapter-13/ch13_web_attack_detection_lab.ipynb', 'Detect web attack patterns (SQL injection, XSS, path traversal, command injection) in HTTP request logs: signature rules versus a machine-learning model, disguised attacks, decoding, and spotting attackers by behaviour'],
+  ch14: ['Chapter-14/ch14_prompt_injection_lab.ipynb', 'Defending a chatbot against direct and indirect prompt injection with layered controls: an injection classifier, spotlighting of untrusted text, output filtering, least-privilege tools and safe handling of model output (uses a built-in simulated assistant, so no API key is needed)'],
+  ch15: ['Chapter-15/ch15_incident_response_lab.ipynb', 'AI incident response: an alert-triage model that ranks a week of SIEM alerts, correlation of alerts into incidents, playbooks as code with human approval gates, and response-time metrics'],
+  ch16: ['Chapter-16/ch16_fairness_model_card_lab.ipynb', 'A fairness check of an insider-risk detection model (false alarms by office, contract and age), finding a proxy feature, two fixes compared, a data-sovereignty check, and an automatically generated model card'],
+  ch17: ['Chapter-17/ch17_adversarial_lab.ipynb', 'Fooling and poisoning a small malware-detection model (evasion within realistic limits, label flipping and a hidden backdoor), then defending it with adversarial training, robust features and data cleaning'],
+  ch18: ['Chapter-18/ch18_post_quantum_lab.ipynb', 'Post-quantum readiness: an AI model that finds cryptography in code and configuration files, a quantum-risk inventory, Mosca\'s rule for migration deadlines, and a toy lattice (LWE) encryption demo'],
 };
 function labCard(){
   const lab = LABS[CH.id]; if (!lab) return null;
@@ -137,7 +144,8 @@ function labCard(){
     h('p',null, lab[1], '. Runs free in Google Colab in your browser: no installation, no paid services.'),
     h('div',{class:'row',style:'margin-top:8px'},
       h('a',{class:'btn primary',href:colab,target:'_blank',rel:'noopener'},'Open the lab in Colab ↗'),
-      h('a',{class:'btn',href:LABS_REPO + '/tree/main/' + lab[0].split('/')[0],target:'_blank',rel:'noopener'},'Lab files and student challenge ↗')));
+      h('a',{class:'btn',href:colab.replace(/ch(\d+)_[a-z_]+_lab\.ipynb$/, 'ch$1_student_challenge.ipynb'),target:'_blank',rel:'noopener'},'Student challenge in Colab ↗'),
+      h('a',{class:'btn',href:LABS_SITE},'All 18 labs')));
 }
 
 /* ---------------- START: personal plan ---------------- */
