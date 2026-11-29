@@ -123,6 +123,9 @@ const LABS = {
   ch04: ['Chapter-04/ch04_intrusion_detection_lab.ipynb', 'An intrusion detection system with machine learning: feature engineering, ensembles, alert thresholds, hunting a new attack, explaining alerts and evasion'],
   ch05: ['Chapter-05/ch05_analytics_threat_intel_lab.ipynb', 'Behaviour analytics on sign-in logs and a threat intelligence extractor that joins published indicators to your own logs'],
   ch06: ['Chapter-06/ch06_phishing_case_study_lab.ipynb', 'A phishing detector taken from readiness check to pilot, drift and return on investment'],
+  ch07: ['Chapter-07/ch07_requirements_tagger_lab.ipynb', 'An AI assistant that tags security requirements in a specification, checks they are testable, finds missing categories and traces them to tests'],
+  ch08: ['Chapter-08/ch08_threat_modelling_lab.ipynb', 'A STRIDE threat generator for an AI fraud detection system, with MITRE ATLAS threats, a risk heat map, controls and expert validation'],
+  ch09: ['Chapter-09/ch09_code_vulnerability_lab.ipynb', 'Three generations of code scanner (text matching, structure-aware rules and machine learning) combined into a pipeline security gate'],
 };
 function labCard(){
   const lab = LABS[CH.id]; if (!lab) return null;
