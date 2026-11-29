@@ -126,6 +126,9 @@ const LABS = {
   ch07: ['Chapter-07/ch07_requirements_tagger_lab.ipynb', 'An AI assistant that tags security requirements in a specification, checks they are testable, finds missing categories and traces them to tests'],
   ch08: ['Chapter-08/ch08_threat_modelling_lab.ipynb', 'A STRIDE threat generator for an AI fraud detection system, with MITRE ATLAS threats, a risk heat map, controls and expert validation'],
   ch09: ['Chapter-09/ch09_code_vulnerability_lab.ipynb', 'Three generations of code scanner (text matching, structure-aware rules and machine learning) combined into a pipeline security gate'],
+  ch10: ['Chapter-10/ch10_fuzzing_lab.ipynb', 'Fuzz testing a small parser: mutation and structure-aware fuzzing, crash triage, an AI choosing which tests to run first, and a regression gate'],
+  ch11: ['Chapter-11/ch11_framework_gap_lab.ipynb', 'A gap checker for NIST SSDF and OWASP SAMM with AI-suggested evidence mapping, a maturity profile and a prioritised roadmap'],
+  ch12: ['Chapter-12/ch12_privacy_lab.ipynb', 'Finding and removing personal data, pseudonyms, k-anonymity, differential privacy against a differencing attack, and DP-SGD'],
 };
 function labCard(){
   const lab = LABS[CH.id]; if (!lab) return null;
